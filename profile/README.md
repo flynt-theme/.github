@@ -1,0 +1,51 @@
+<br />
+
+<p align="center">
+  <a href="https://flynt-theme.github.io/flynt">
+    <img src="https://flynt-theme.github.io/flynt/assets/flynt-logo.png" width="76" alt="Flynt" />
+  </a>
+</p>
+
+<h1 align="center">Flynt</h1>
+
+<p align="center">Warm tones. Zero visual noise.</p>
+
+<p align="center">
+  <a href="https://flynt-theme.github.io/flynt">Website</a>
+  ·
+  <a href="https://flynt-theme.github.io/flynt#palette">Palette</a>
+  ·
+  <a href="https://flynt-theme.github.io/flynt#philosophy">Philosophy</a>
+  ·
+  <a href="https://flynt-theme.github.io/flynt#style-guide">Style Guide</a>
+  ·
+  <a href="https://github.com/flynt-theme/strike">Strike CLI</a>
+</p>
+
+<br />
+
+<table align="center" border="0" cellspacing="0" cellpadding="8"><tr>
+  <td><a href="https://flynt-theme.github.io/flynt?theme=dark"><img src="https://raw.githubusercontent.com/flynt-theme/flynt/main/docs/assets/preview-dark.svg" width="380" alt="Flynt Dark" /></a></td>
+  <td><a href="https://flynt-theme.github.io/flynt?theme=light"><img src="https://raw.githubusercontent.com/flynt-theme/flynt/main/docs/assets/preview-light.svg" width="380" alt="Flynt Light" /></a></td>
+</tr></table>
+
+<br />
+
+### Official Ports
+
+| Category | Ports |
+| :--- | :--- |
+| **Editors** | [VS Code](https://github.com/flynt-theme/flynt-vscode) · [Zed](https://github.com/flynt-theme/flynt-zed) · [Helix](https://github.com/flynt-theme/flynt-helix) |
+| **Terminals** | [Ghostty](https://github.com/flynt-theme/flynt-ghostty) · [iTerm2](https://github.com/flynt-theme/flynt-iterm2) · [Warp](https://github.com/flynt-theme/flynt-warp) |
+| **Notes** | [Obsidian](https://github.com/flynt-theme/flynt-obsidian) |
+
+### Build a Port
+
+Every port is generated from a single template using [Strike](https://github.com/flynt-theme/strike) and the canonical OKLCH [`palette.json`](https://flynt-theme.github.io/flynt/palette.json):
+
+```sh
+brew install flynt-theme/tap/strike
+strike build theme.tmpl --out themes/
+```
+
+Open a PR or issue in [`flynt-theme/flynt`](https://github.com/flynt-theme/flynt) to add a new port to the org.
