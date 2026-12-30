@@ -35,8 +35,8 @@
 
 | Category | Ports |
 | :--- | :--- |
-| **Editors** | [VS Code](https://github.com/flynt-theme/flynt-vscode) · [Zed](https://github.com/flynt-theme/flynt-zed) · [Helix](https://github.com/flynt-theme/flynt-helix) |
-| **Terminals** | [Ghostty](https://github.com/flynt-theme/flynt-ghostty) · [iTerm2](https://github.com/flynt-theme/flynt-iterm2) · [Warp](https://github.com/flynt-theme/flynt-warp) |
+| **Editors** | [VS Code](https://github.com/flynt-theme/flynt-vscode) · [Neovim](https://github.com/flynt-theme/flynt.nvim) · [Zed](https://github.com/flynt-theme/flynt-zed) · [Helix](https://github.com/flynt-theme/flynt-helix) |
+| **Terminals** | [Ghostty](https://github.com/flynt-theme/flynt-ghostty) · [iTerm2](https://github.com/flynt-theme/flynt-iterm2) · [Warp](https://github.com/flynt-theme/flynt-warp) · [tmux](https://github.com/flynt-theme/flynt-tmux) |
 | **Notes** | [Obsidian](https://github.com/flynt-theme/flynt-obsidian) |
 
 ### Build a Port
