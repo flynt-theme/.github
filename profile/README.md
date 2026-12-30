@@ -33,13 +33,17 @@
 
 ### Official Ports
 
+<!-- ports:start -->
+
 | Category | Ports |
 | :--- | :--- |
 | **Editors** | [VS Code](https://github.com/flynt-theme/flynt-vscode) · [Neovim](https://github.com/flynt-theme/flynt.nvim) · [Zed](https://github.com/flynt-theme/flynt-zed) · [Helix](https://github.com/flynt-theme/flynt-helix) · [Sublime Text](https://github.com/flynt-theme/flynt-sublime) |
-| **Terminals** | [Ghostty](https://github.com/flynt-theme/flynt-ghostty) · [Kitty](https://github.com/flynt-theme/flynt-kitty) · [WezTerm](https://github.com/flynt-theme/flynt-wezterm) · [Alacritty](https://github.com/flynt-theme/flynt-alacritty) · [iTerm2](https://github.com/flynt-theme/flynt-iterm2) · [Warp](https://github.com/flynt-theme/flynt-warp) |
+| **Terminals** | [Ghostty](https://github.com/flynt-theme/flynt-ghostty) · [Kitty](https://github.com/flynt-theme/flynt-kitty) · [WezTerm](https://github.com/flynt-theme/flynt-wezterm) · [Alacritty](https://github.com/flynt-theme/flynt-alacritty) · [iTerm2](https://github.com/flynt-theme/flynt-iterm2) · [Warp](https://github.com/flynt-theme/flynt-warp) · [Rex](https://github.com/flynt-theme/flynt-rex) |
 | **CLI** | [tmux](https://github.com/flynt-theme/flynt-tmux) · [Zellij](https://github.com/flynt-theme/flynt-zellij) · [Yazi](https://github.com/flynt-theme/flynt-yazi) · [fish](https://github.com/flynt-theme/flynt-fish) |
 | **Notes** | [Obsidian](https://github.com/flynt-theme/flynt-obsidian) |
 | **Web** | [Tailwind CSS](https://github.com/flynt-theme/flynt-tailwind) |
+
+<!-- ports:end -->
 
 ### Build a Port
 
