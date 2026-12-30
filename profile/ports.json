@@ -16,7 +16,7 @@
   {
     "name": "Zed",
     "category": "Editor",
-    "description": "Extensions · v2.0",
+    "description": "Extensions · Dark/Light",
     "repo": "flynt-zed"
   },
   {
@@ -100,7 +100,7 @@
   {
     "name": "Obsidian",
     "category": "Notes",
-    "description": "Community · v2.0",
+    "description": "Community · Dark/Light",
     "repo": "flynt-obsidian"
   },
   {

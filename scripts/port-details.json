@@ -14,7 +14,7 @@
   "flynt-zed": {
     "name": "Zed",
     "category": "Editor",
-    "description": "Extensions · v2.0"
+    "description": "Extensions · Dark/Light"
   },
   "flynt-helix": {
     "name": "Helix",
@@ -84,7 +84,7 @@
   "flynt-obsidian": {
     "name": "Obsidian",
     "category": "Notes",
-    "description": "Community · v2.0"
+    "description": "Community · Dark/Light"
   },
   "flynt-tailwind": {
     "name": "Tailwind CSS",
