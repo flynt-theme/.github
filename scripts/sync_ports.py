@@ -1,4 +1,4 @@
-"""Validate the public Flynt catalog before replacing the marked profile table."""
+"""Derive the website catalog and profile table from public Flynt repositories."""
 
 import json
 import re
@@ -7,7 +7,39 @@ from pathlib import Path
 
 START = "<!-- ports:start -->"
 END = "<!-- ports:end -->"
-LABELS = {"Editor": "Editors", "Terminal": "Terminals", "CLI": "CLI", "Notes": "Notes", "Web": "Web"}
+LABELS = {
+    "Editor": "Editors", "Terminal": "Terminals", "CLI": "CLI",
+    "Notes": "Notes", "Web": "Web", "Other": "Other",
+}
+
+
+def discover(repositories, details):
+    ports = []
+    for repository in repositories:
+        repo = repository["name"]
+        topics = set(repository["topics"] or [])
+        if repository["archived"] or repository["fork"] or "flynt-ignore" in topics:
+            continue
+        if repo.endswith(".github.io") or not re.fullmatch(r"flynt[-.][a-zA-Z0-9_.-]+", repo):
+            continue
+
+        category = next((key for key in LABELS if f"flynt-{key.lower()}" in topics), None)
+        if not category:
+            category = "Terminal" if "terminal-theme" in topics else "Other"
+        port = {
+            "name": repo[6:].replace("-", " ").title(),
+            "category": category,
+            "description": repository["description"] or "Flynt theme",
+            **details.get(repo, {}),
+            "repo": repo,
+        }
+        ports.append(port)
+
+    # Keep the curated order within each category. New ports follow in repository order.
+    rank = {repo: i for i, repo in enumerate(details)}
+    return sorted(ports, key=lambda p: (
+        list(LABELS).index(p["category"]), rank.get(p["repo"], len(rank)), p["repo"]
+    ))
 
 
 def render_table(ports, public_repos):
@@ -55,6 +87,8 @@ def sync_profile(profile, ports, public_repos):
 
 
 if __name__ == "__main__":
-    catalog = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    repositories = set(Path(sys.argv[2]).read_text(encoding="utf-8").splitlines())
-    sync_profile(Path("profile/README.md"), catalog, repositories)
+    repositories = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
+    details = json.loads(Path("scripts/port-details.json").read_text(encoding="utf-8"))
+    catalog = discover(repositories, details)
+    sync_profile(Path("profile/README.md"), catalog, {repo["name"] for repo in repositories})
+    Path("profile/ports.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

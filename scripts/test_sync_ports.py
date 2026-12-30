@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sync_ports import END, START, sync_profile
+from sync_ports import END, START, discover, sync_profile
 
 
 class ProfileSyncTest(unittest.TestCase):
@@ -48,3 +48,27 @@ class ProfileSyncTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sync_profile(self.profile, [self.rex], self.repos)
             self.assertEqual(self.profile.read_text(), text)
+
+    def test_discovery_uses_live_membership_and_preserves_curated_labels(self):
+        default = dict(topics=[], archived=False, fork=False, description=None)
+        repos = [dict(default, name=name) for name in (
+            "flynt", "strike", "flynt-theme.github.io", "flynt.nvim", "flynt-new-app", "flynt-rex",
+        )]
+        repos.extend([
+            dict(default, name="flynt-retired", archived=True),
+            dict(default, name="flynt-fork", fork=True),
+            dict(default, name="flynt-tool", topics=["flynt-ignore"]),
+            dict(default, name="flynt-term", topics=["terminal-theme"]),
+            dict(default, name="flynt-app", topics=["flynt-cli", "terminal-theme"]),
+        ])
+        details = {
+            "flynt.nvim": {"name": "Neovim", "category": "Editor"},
+            "flynt-rex": {"name": "Rex", "category": "Terminal"},
+            "flynt-gone": {"name": "Gone"},
+        }
+        ports = discover(repos, details)
+        self.assertEqual(ports, discover(reversed(repos), details))
+        self.assertEqual([(p["name"], p["category"]) for p in ports], [
+            ("Neovim", "Editor"), ("Rex", "Terminal"), ("Term", "Terminal"),
+            ("App", "CLI"), ("New App", "Other"),
+        ])
